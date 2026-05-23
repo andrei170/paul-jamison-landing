@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Profit Accelerator Mastermind | Paul Jamison</title>
+<style>
+  :root{
+    --navy:#13294B;
+    --navy-2:#1c3a66;
+    --green:#2E8B57;
+    --green-dark:#256e46;
+    --bg:#FFFFFF;
+    --bg-alt:#F5F7FA;
+    --ink:#1a2230;
+    --muted:#5a6678;
+    --line:#e2e7ef;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.6;
+    font-size:17px;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Inter','Segoe UI',Helvetica,Arial,sans-serif;
+    font-weight:800;
+    line-height:1.15;
+    color:var(--navy);
+    letter-spacing:-0.02em;
+  }
+  h1{font-size:2.4rem;}
+  h2{font-size:1.9rem;}
+  h3{font-size:1.25rem;}
+  p{margin-bottom:1rem;}
+  a{text-decoration:none;color:inherit;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px;}
+  section{padding:72px 0;}
+  .accent{color:var(--green);}
+
+  /* Buttons */
+  .btn{
+    display:inline-block;
+    background:var(--green);
+    color:#fff;
+    font-weight:700;
+    font-size:1.05rem;
+    padding:16px 32px;
+    border-radius:10px;
+    border:none;
+    cursor:pointer;
+    transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+    box-shadow:0 6px 18px rgba(46,139,87,.28);
+  }
+  .btn:hover{background:var(--green-dark);transform:translateY(-2px);box-shadow:0 10px 24px rgba(46,139,87,.36);}
+  .btn-outline{
+    background:transparent;color:var(--navy);border:2px solid var(--navy);box-shadow:none;
+  }
+  .btn-outline:hover{background:var(--navy);color:#fff;}
+  .btn-sm{padding:11px 22px;font-size:.98rem;}
+
+  /* Navbar */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.96);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px;}
+  .wordmark{font-weight:800;font-size:1.2rem;letter-spacing:.04em;color:var(--navy);}
+
+  /* Hero */
+  .hero{
+    background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 70%,#234a82 100%);
+    color:#fff;
+    padding:84px 0 76px;
+  }
+  .hero h1{color:#fff;max-width:18ch;}
+  .hero-sub{font-size:1.18rem;color:#cdd8ea;max-width:46ch;margin:22px 0 28px;}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;}
+  .trust-line{margin-top:24px;font-size:.95rem;color:#aebfd9;font-weight:600;}
+  .hero-photo{
+    border-radius:16px;
+    aspect-ratio:4/5;
+    background:
+      linear-gradient(135deg,rgba(46,139,87,.55),rgba(19,41,75,.2)),
+      repeating-linear-gradient(45deg,#1c3a66 0 22px,#22416f 22px 44px);
+    display:flex;align-items:flex-end;
+    padding:18px;
+    color:#dfe8f5;font-size:.85rem;font-weight:600;
+    border:1px solid rgba(255,255,255,.12);
+  }
+
+  /* Credibility bar */
+  .cred{background:var(--bg-alt);padding:30px 0;border-bottom:1px solid var(--line);}
+  .cred-grid{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;}
+  .badge{
+    background:#fff;border:1px solid var(--line);border-radius:30px;
+    padding:10px 20px;font-weight:700;font-size:.92rem;color:var(--navy);
+  }
+
+  /* Problem */
+  .lead{font-size:1.15rem;color:var(--muted);max-width:60ch;}
+  .pain-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:34px;}
+  .pain{
+    background:var(--bg-alt);border-left:4px solid var(--green);
+    padding:20px 22px;border-radius:8px;font-weight:600;color:var(--navy);
+  }
+
+  /* Solution cards */
+  .alt{background:var(--bg-alt);}
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px;}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:30px 26px;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .card:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(19,41,75,.12);}
+  .pill-num{
+    width:46px;height:46px;border-radius:12px;background:var(--navy);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.2rem;margin-bottom:16px;
+  }
+
+  /* VSL */
+  .vsl-box{
+    max-width:820px;margin:36px auto 0;aspect-ratio:16/9;border-radius:16px;
+    background:linear-gradient(135deg,var(--navy),var(--navy-2));
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    color:#dfe8f5;border:1px solid rgba(255,255,255,.1);cursor:pointer;
+    transition:transform .2s ease;
+  }
+  .vsl-box:hover{transform:scale(1.01);}
+  .play{
+    width:78px;height:78px;border-radius:50%;background:var(--green);
+    display:flex;align-items:center;justify-content:center;margin-bottom:18px;
+    box-shadow:0 8px 24px rgba(46,139,87,.4);
+  }
+  .play::after{content:"";border-left:24px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:6px;}
+  .vsl-label{font-weight:700;font-size:1.05rem;}
+
+  /* Offer stack */
+  .stack{max-width:760px;margin:38px auto 0;}
+  .stack-item{
+    display:flex;gap:16px;align-items:flex-start;
+    background:#fff;border:1px solid var(--line);border-radius:12px;
+    padding:20px 24px;margin-bottom:14px;
+  }
+  .check{
+    flex-shrink:0;width:30px;height:30px;border-radius:50%;background:var(--green);
+    display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;margin-top:2px;
+  }
+  .stack-item h3{font-size:1.08rem;margin-bottom:4px;}
+  .stack-item p{margin:0;color:var(--muted);font-size:.97rem;}
+
+  /* Testimonials */
+  .test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:38px;}
+  .test{
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px;
+  }
+  .test-ph{
+    border:2px dashed var(--green);border-radius:10px;padding:14px;text-align:center;
+    color:var(--green-dark);font-weight:700;font-size:.85rem;margin-bottom:16px;background:rgba(46,139,87,.06);
+  }
+  .test-meta{display:flex;align-items:center;gap:12px;margin-top:8px;}
+  .avatar{
+    width:46px;height:46px;border-radius:50%;
+    background:linear-gradient(135deg,var(--navy),var(--green));flex-shrink:0;
+  }
+  .test-meta strong{color:var(--navy);font-size:.95rem;}
+  .test-meta span{color:var(--muted);font-size:.85rem;}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center;}
+  .headshot{
+    border-radius:16px;aspect-ratio:1/1;
+    background:
+      linear-gradient(135deg,rgba(19,41,75,.85),rgba(46,139,87,.5)),
+      repeating-linear-gradient(0deg,#e9eef6 0 18px,#dde5f0 18px 36px);
+    display:flex;align-items:flex-end;padding:16px;
+    color:#fff;font-weight:600;font-size:.85rem;border:1px solid var(--line);
+  }
+
+  /* Apply CTA */
+  .apply{
+    background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%);
+    color:#fff;text-align:center;
+  }
+  .apply h2{color:#fff;}
+  .apply p{color:#cdd8ea;max-width:54ch;margin:18px auto 28px;font-size:1.1rem;}
+  .apply-tag{
+    display:inline-block;background:rgba(46,139,87,.2);border:1px solid var(--green);
+    color:#9fe3bf;font-weight:700;font-size:.85rem;padding:7px 16px;border-radius:30px;margin-bottom:20px;
+    letter-spacing:.05em;text-transform:uppercase;
+  }
+
+  /* FAQ */
+  .faq{max-width:780px;margin:34px auto 0;}
+  .q{
+    border:1px solid var(--line);border-radius:12px;margin-bottom:12px;background:#fff;overflow:hidden;
+  }
+  .q-head{
+    width:100%;text-align:left;background:none;border:none;cursor:pointer;
+    padding:20px 24px;font-weight:700;font-size:1.05rem;color:var(--navy);
+    display:flex;justify-content:space-between;align-items:center;gap:16px;
+  }
+  .q-icon{flex-shrink:0;font-size:1.4rem;color:var(--green);transition:transform .25s ease;font-weight:800;}
+  .q.open .q-icon{transform:rotate(45deg);}
+  .q-body{max-height:0;overflow:hidden;transition:max-height .3s ease;color:var(--muted);}
+  .q-body p{padding:0 24px 20px;margin:0;}
+
+  /* Final */
+  .final{text-align:center;background:var(--bg-alt);}
+  .final h2{max-width:20ch;margin:0 auto 16px;}
+
+  /* Footer */
+  footer{background:var(--navy);color:#cdd8ea;padding:40px 0;}
+  .foot-inner{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;}
+  .foot-nav{display:flex;gap:24px;flex-wrap:wrap;}
+  .foot-nav a{color:#cdd8ea;font-size:.92rem;transition:color .2s ease;}
+  .foot-nav a:hover{color:#fff;}
+  .copy{font-size:.85rem;color:#8aa0c2;margin-top:8px;width:100%;}
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.show{opacity:1;transform:none;}
+
+  .eyebrow{
+    text-transform:uppercase;letter-spacing:.12em;font-weight:800;font-size:.82rem;
+    color:var(--green);margin-bottom:12px;
+  }
+  .center{text-align:center;}
+  .mt{margin-top:30px;}
+
+  @media(max-width:860px){
+    h1{font-size:2rem;}
+    h2{font-size:1.55rem;}
+    .hero-grid{grid-template-columns:1fr;gap:32px;}
+    .hero-photo{max-width:340px;}
+    .pillars{grid-template-columns:1fr;}
+    .test-grid{grid-template-columns:1fr;}
+    .pain-grid{grid-template-columns:1fr;}
+    .about-grid{grid-template-columns:1fr;gap:28px;}
+    .headshot{max-width:320px;}
+    section{padding:56px 0;}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="wrap nav-inner">
+    <div class="wordmark">PAUL JAMISON</div>
+    <a href="#apply" class="btn btn-sm">Apply to Join</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>You're doing multiple six figures cutting grass. So why can't you pay yourself?</h1>
+      <p class="hero-sub">Build a landscaping business that runs without you in the truck and pays you like the owner. Not just another hand on the crew.</p>
+      <a href="#apply" class="btn">Apply to Join the Mastermind</a>
+      <p class="trust-line">From the host of the Green Industry Podcast - 3.5M+ downloads, 200K+ owners.</p>
+    </div>
+    <div class="hero-photo">[Photo: Paul on site / crew at work]</div>
+  </div>
+</header>
+
+<!-- CREDIBILITY BAR -->
+<div class="cred">
+  <div class="wrap cred-grid">
+    <span class="badge">Green Industry Podcast - 3.5M+ downloads</span>
+    <span class="badge">200K+ subscribers</span>
+    <span class="badge">4 books, 3 bestsellers</span>
+    <span class="badge">Building since 2011</span>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section>
+  <div class="wrap">
+    <p class="eyebrow reveal">Let's be honest</p>
+    <h2 class="reveal">The schedule is packed. The bank account isn't.</h2>
+    <p class="lead reveal">You started this to be your own boss. To make real money. Instead you built yourself a job that pays less than the guys on your crew. Sound familiar?</p>
+    <div class="pain-grid">
+      <div class="pain reveal">Full schedule, thin profit. You're busy all week and still scraping at the end of the month.</div>
+      <div class="pain reveal">It's 7pm and you're still doing paperwork at the kitchen table.</div>
+      <div class="pain reveal">No crew you actually trust to run a job without you standing there.</div>
+      <div class="pain reveal">Scared to raise prices because you think you'll lose the work.</div>
+      <div class="pain reveal">You built a job, not a business. If you stop, the money stops.</div>
+      <div class="pain reveal">You know your numbers are off but you've never had time to fix them.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="alt">
+  <div class="wrap">
+    <p class="eyebrow reveal center">The fix</p>
+    <h2 class="reveal center">The Profit Accelerator System</h2>
+    <p class="lead reveal center" style="margin:14px auto 0;">Three systems that get you out of the truck and paying yourself like an owner. This is what we build together.</p>
+    <div class="pillars">
+      <div class="card reveal">
+        <div class="pill-num">1</div>
+        <h3>Know Your Numbers</h3>
+        <p>Price for profit, not just to win the job. We fix your pricing and show you how to raise prices without losing the good customers.</p>
+      </div>
+      <div class="card reveal">
+        <div class="pill-num">2</div>
+        <h3>Build the Crew</h3>
+        <p>Hire, train, and lead a team that can run jobs without you. This is how you finally get out of the truck and stay out.</p>
+      </div>
+      <div class="card reveal">
+        <div class="pill-num">3</div>
+        <h3>Own the Market</h3>
+        <p>Marketing and reputation systems that keep your schedule full at premium prices. Be the name owners and homeowners know.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VSL -->
+<section>
+  <div class="wrap">
+    <h2 class="reveal center">Watch this first</h2>
+    <div class="vsl-box reveal">
+      <div class="play"></div>
+      <div class="vsl-label">[VSL: The 3 systems that get you out of the truck]</div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER STACK -->
+<section class="alt">
+  <div class="wrap">
+    <p class="eyebrow reveal center">What you get</p>
+    <h2 class="reveal center">Everything inside the Mastermind</h2>
+    <p class="lead reveal center" style="margin:14px auto 0;">A full year of work, side by side with Paul and a room of owners who get it.</p>
+    <div class="stack">
+      <div class="stack-item reveal">
+        <div class="check">&#10003;</div>
+        <div><h3>12 months of group coaching with Paul</h3><p>Twice-monthly live calls. Bring your real numbers and real problems. Walk out with a plan.</p></div>
+      </div>
+      <div class="stack-item reveal">
+        <div class="check">&#10003;</div>
+        <div><h3>The full Profit Accelerator System curriculum</h3><p>Step by step. Know Your Numbers, Build the Crew, Own the Market. No fluff, just the work.</p></div>
+      </div>
+      <div class="stack-item reveal">
+        <div class="check">&#10003;</div>
+        <div><h3>Private community of vetted owners</h3><p>No tire-kickers. A room of serious operators building real businesses, sharing what works.</p></div>
+      </div>
+      <div class="stack-item reveal">
+        <div class="check">&#10003;</div>
+        <div><h3>All Know Your Numbers and business courses bundled</h3><p>Every course, included. You get the whole library, not a stripped-down version.</p></div>
+      </div>
+      <div class="stack-item reveal">
+        <div class="check">&#10003;</div>
+        <div><h3>One Profit Accelerator LIVE ticket per year</h3><p>Get in the room. Meet the others face to face and leave with your next 12 months mapped out.</p></div>
+      </div>
+      <div class="stack-item reveal">
+        <div class="check">&#10003;</div>
+        <div><h3>The templates that do the heavy lifting</h3><p>Pricing calculators, price-increase letters, hiring scorecards, and a P&amp;L tracker. Plug in your numbers and go.</p></div>
+      </div>
+      <div class="stack-item reveal">
+        <div class="check">&#10003;</div>
+        <div><h3>Accountability tracking</h3><p>We track your wins and your numbers so you actually do the work and see it move.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<section>
+  <div class="wrap">
+    <p class="eyebrow reveal center">Owners in the trenches</p>
+    <h2 class="reveal center">Real results from real operators</h2>
+    <div class="test-grid">
+      <div class="test reveal">
+        <div class="test-ph">[Client result - add at launch]</div>
+        <p>[One-line result to add: what changed in their business after the work.]</p>
+        <div class="test-meta">
+          <div class="avatar"></div>
+          <div><strong>[Owner name]</strong><br><span>[Business], [City] - [result to add]</span></div>
+        </div>
+      </div>
+      <div class="test reveal">
+        <div class="test-ph">[Client result - add at launch]</div>
+        <p>[One-line result to add: what changed in their business after the work.]</p>
+        <div class="test-meta">
+          <div class="avatar"></div>
+          <div><strong>[Owner name]</strong><br><span>[Business], [City] - [result to add]</span></div>
+        </div>
+      </div>
+      <div class="test reveal">
+        <div class="test-ph">[Client result - add at launch]</div>
+        <p>[One-line result to add: what changed in their business after the work.]</p>
+        <div class="test-meta">
+          <div class="avatar"></div>
+          <div><strong>[Owner name]</strong><br><span>[Business], [City] - [result to add]</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="alt">
+  <div class="wrap about-grid">
+    <div class="headshot reveal">[Photo: Paul Jamison headshot]</div>
+    <div>
+      <p class="eyebrow reveal">Who's Paul</p>
+      <h2 class="reveal">I've been where you are.</h2>
+      <p class="reveal">I started with one truck back in 2011. I cut the grass, did the books at night, and chased money I'd already earned. I learned the hard way how to price right, build a crew, and finally get out of the truck.</p>
+      <p class="reveal">Today I host the largest podcast in the green industry, with over 3.5 million downloads and 200K+ owners listening in. I've written 4 books, 3 of them bestsellers, and I run Profit Accelerator LIVE every year.</p>
+      <p class="reveal">I built this mastermind because books and courses teach you what to do. This is where we actually do it together, with a room full of owners who have your back.</p>
+    </div>
+  </div>
+</section>
+
+<!-- APPLY CTA -->
+<section class="apply" id="apply">
+  <div class="wrap">
+    <span class="apply-tag reveal">Application only</span>
+    <h2 class="reveal">This isn't for beginners.</h2>
+    <p class="reveal">It's for owners already doing the revenue who are ready to build the business. If that's you, apply and we'll get on a call to see if you're a fit. No pressure, no pitch you don't ask for. Just two operators talking straight.</p>
+    <a href="#apply" class="btn reveal" onclick="alert('Application form goes here at launch.');return false;">Apply to Join</a>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="wrap">
+    <p class="eyebrow reveal center">Straight answers</p>
+    <h2 class="reveal center">Questions you're probably asking</h2>
+    <div class="faq">
+      <div class="q">
+        <button class="q-head">I already have your books and courses. How is this different?<span class="q-icon">+</span></button>
+        <div class="q-body"><p>Books and courses teach you the what. This is where we implement it with you, in real time, alongside a room of owners doing the same work. You stop learning in a vacuum and start building with backup.</p></div>
+      </div>
+      <div class="q">
+        <button class="q-head">I don't have time for this.<span class="q-icon">+</span></button>
+        <div class="q-body"><p>That's exactly the problem we fix. The whole point is to buy your time back by getting you out of the truck. A few hours a month now to get your nights and weekends back later. That's the trade.</p></div>
+      </div>
+      <div class="q">
+        <button class="q-head">How much is it?<span class="q-icon">+</span></button>
+        <div class="q-body"><p>It's application-based. We talk about fit and investment on the call. It's a serious commitment for serious owners, and we only want people in the room who are ready to do the work.</p></div>
+      </div>
+      <div class="q">
+        <button class="q-head">What size business is this for?<span class="q-icon">+</span></button>
+        <div class="q-body"><p>Established owners, roughly $250K to $1M in revenue, who are stuck running everything as the owner-operator. If you're past the startup phase but trapped in the truck, this is built for you.</p></div>
+      </div>
+      <div class="q">
+        <button class="q-head">What if I'm not in the US?<span class="q-icon">+</span></button>
+        <div class="q-body"><p>Owners join from outside the US all the time. The calls run on a schedule that works for most time zones, and everything is recorded so you never miss a thing. The numbers and the systems work no matter where you cut grass.</p></div>
+      </div>
+      <div class="q">
+        <button class="q-head">How long until I see results?<span class="q-icon">+</span></button>
+        <div class="q-body"><p>Most owners fix their pricing in the first month, and that hits the bank fast. Building the crew and owning the market take longer. This is a 12-month build, not a quick patch. Put in the work and the year changes your business.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <div class="wrap">
+    <h2 class="reveal">Stop surviving. Start thriving.</h2>
+    <p class="lead reveal center" style="margin:0 auto 28px;">You've already proven you can do the work. Now build the business that pays you for it.</p>
+    <a href="#apply" class="btn reveal">Apply to Join the Mastermind</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap foot-inner">
+    <div class="wordmark" style="color:#fff;">PAUL JAMISON</div>
+    <div class="foot-nav">
+      <a href="#apply">Apply</a>
+      <a href="#">Green Industry Podcast</a>
+      <a href="#">Books</a>
+      <a href="#">Profit Accelerator LIVE</a>
+    </div>
+    <div class="copy">&copy; 2026 Paul Jamison. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); }
+    });
+  },{threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  // FAQ accordion
+  document.querySelectorAll('.q-head').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var q = btn.parentElement;
+      var body = q.querySelector('.q-body');
+      var isOpen = q.classList.contains('open');
+      document.querySelectorAll('.q').forEach(function(other){
+        other.classList.remove('open');
+        other.querySelector('.q-body').style.maxHeight = null;
+      });
+      if(!isOpen){
+        q.classList.add('open');
+        body.style.maxHeight = body.scrollHeight + 'px';
+      }
+    });
+  });
+</script>
+</body>
+</html>
