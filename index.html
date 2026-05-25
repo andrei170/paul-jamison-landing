@@ -4,17 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Profit Accelerator Mastermind | Paul Jamison</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --navy:#13294B;
-    --navy-2:#1c3a66;
-    --green:#2E8B57;
-    --green-dark:#256e46;
+    --teal:#15716A;
+    --teal-dark:#0F5A54;
+    --teal-deep:#0a4540;
+    --orange:#E8743B;
+    --orange-dark:#EA6A2E;
     --bg:#FFFFFF;
-    --bg-alt:#F5F7FA;
-    --ink:#1a2230;
-    --muted:#5a6678;
-    --line:#e2e7ef;
+    --bg-alt:#F4F8F7;
+    --ink:#16201f;
+    --muted:#566260;
+    --line:#dfe8e6;
   }
   *{margin:0;padding:0;box-sizing:border-box;}
   html{scroll-behavior:smooth;}
@@ -27,25 +31,26 @@
     -webkit-font-smoothing:antialiased;
   }
   h1,h2,h3{
-    font-family:'Inter','Segoe UI',Helvetica,Arial,sans-serif;
+    font-family:'Poppins','Segoe UI',Helvetica,Arial,sans-serif;
     font-weight:800;
     line-height:1.15;
-    color:var(--navy);
-    letter-spacing:-0.02em;
+    color:var(--teal-dark);
+    letter-spacing:-0.01em;
   }
   h1{font-size:2.4rem;}
   h2{font-size:1.9rem;}
   h3{font-size:1.25rem;}
   p{margin-bottom:1rem;}
   a{text-decoration:none;color:inherit;}
+  img{max-width:100%;display:block;}
   .wrap{max-width:1080px;margin:0 auto;padding:0 22px;}
   section{padding:72px 0;}
-  .accent{color:var(--green);}
+  .accent{color:var(--orange);}
 
   /* Buttons */
   .btn{
     display:inline-block;
-    background:var(--green);
+    background:var(--orange);
     color:#fff;
     font-weight:700;
     font-size:1.05rem;
@@ -54,13 +59,9 @@
     border:none;
     cursor:pointer;
     transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
-    box-shadow:0 6px 18px rgba(46,139,87,.28);
+    box-shadow:0 6px 18px rgba(232,116,59,.32);
   }
-  .btn:hover{background:var(--green-dark);transform:translateY(-2px);box-shadow:0 10px 24px rgba(46,139,87,.36);}
-  .btn-outline{
-    background:transparent;color:var(--navy);border:2px solid var(--navy);box-shadow:none;
-  }
-  .btn-outline:hover{background:var(--navy);color:#fff;}
+  .btn:hover{background:var(--orange-dark);transform:translateY(-2px);box-shadow:0 10px 24px rgba(232,116,59,.42);}
   .btn-sm{padding:11px 22px;font-size:.98rem;}
 
   /* Navbar */
@@ -71,44 +72,63 @@
     border-bottom:1px solid var(--line);
   }
   .nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px;}
-  .wordmark{font-weight:800;font-size:1.2rem;letter-spacing:.04em;color:var(--navy);}
+  .wordmark{font-family:'Poppins',sans-serif;font-weight:800;font-size:1.2rem;letter-spacing:.04em;color:var(--teal-dark);}
 
   /* Hero */
   .hero{
-    background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 70%,#234a82 100%);
+    position:relative;
     color:#fff;
-    padding:84px 0 76px;
+    padding:96px 0 88px;
+    background:linear-gradient(150deg,var(--teal) 0%,var(--teal-dark) 60%,var(--teal-deep) 100%);
+    overflow:hidden;
   }
-  .hero h1{color:#fff;max-width:18ch;}
-  .hero-sub{font-size:1.18rem;color:#cdd8ea;max-width:46ch;margin:22px 0 28px;}
-  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;}
-  .trust-line{margin-top:24px;font-size:.95rem;color:#aebfd9;font-weight:600;}
-  .hero-photo{
-    border-radius:16px;
-    aspect-ratio:4/5;
-    background:
-      linear-gradient(135deg,rgba(46,139,87,.55),rgba(19,41,75,.2)),
-      repeating-linear-gradient(45deg,#1c3a66 0 22px,#22416f 22px 44px);
-    display:flex;align-items:flex-end;
-    padding:18px;
-    color:#dfe8f5;font-size:.85rem;font-weight:600;
-    border:1px solid rgba(255,255,255,.12);
+  .hero-bg{
+    position:absolute;inset:0;z-index:0;
+    background-image:url('https://kajabi-storefronts-production.kajabi-cdn.com/kajabi-storefronts-production/file-uploads/themes/2156858031/settings_images/f3a4f7-0f88-3170-82a0-e31e53f02562_Paul_Hero_v1_2024_v1.jpg');
+    background-size:cover;background-position:center right;
+    opacity:.9;
   }
+  .hero-overlay{
+    position:absolute;inset:0;z-index:1;
+    background:linear-gradient(95deg,rgba(15,90,84,.94) 0%,rgba(15,90,84,.82) 42%,rgba(10,69,64,.45) 100%);
+  }
+  .hero .wrap{position:relative;z-index:2;}
+  .hero-chevron{
+    position:absolute;right:-40px;bottom:-30px;z-index:1;
+    width:340px;height:340px;
+    background:linear-gradient(135deg,var(--orange),var(--orange-dark));
+    clip-path:polygon(0 35%,35% 0,70% 35%,35% 70%);
+    opacity:.32;transform:rotate(8deg);
+  }
+  .hero h1{color:#fff;max-width:19ch;}
+  .hero-sub{font-size:1.18rem;color:#e6f2f0;max-width:46ch;margin:22px 0 28px;}
+  .trust-line{margin-top:24px;font-size:.95rem;color:#bfe0db;font-weight:600;max-width:50ch;}
+  .hero-copy{max-width:640px;}
 
   /* Credibility bar */
   .cred{background:var(--bg-alt);padding:30px 0;border-bottom:1px solid var(--line);}
   .cred-grid{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;}
   .badge{
     background:#fff;border:1px solid var(--line);border-radius:30px;
-    padding:10px 20px;font-weight:700;font-size:.92rem;color:var(--navy);
+    padding:10px 20px;font-weight:700;font-size:.92rem;color:var(--teal-dark);
   }
+  .badge.hot{background:var(--teal-dark);color:#fff;border-color:var(--teal-dark);}
+
+  /* Video */
+  .video-shell{max-width:860px;margin:36px auto 0;}
+  .video-frame{
+    position:relative;width:100%;padding-top:56.25%;border-radius:16px;overflow:hidden;
+    box-shadow:0 16px 40px rgba(15,90,84,.22);border:1px solid var(--line);background:#000;
+  }
+  .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+  .yt-2up{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:38px;}
 
   /* Problem */
   .lead{font-size:1.15rem;color:var(--muted);max-width:60ch;}
   .pain-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:34px;}
   .pain{
-    background:var(--bg-alt);border-left:4px solid var(--green);
-    padding:20px 22px;border-radius:8px;font-weight:600;color:var(--navy);
+    background:var(--bg-alt);border-left:4px solid var(--orange);
+    padding:20px 22px;border-radius:8px;font-weight:600;color:var(--teal-dark);
   }
 
   /* Solution cards */
@@ -116,30 +136,14 @@
   .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px;}
   .card{
     background:#fff;border:1px solid var(--line);border-radius:14px;padding:30px 26px;
-    transition:transform .2s ease, box-shadow .2s ease;
+    transition:transform .2s ease, box-shadow .2s ease;border-top:4px solid var(--orange);
   }
-  .card:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(19,41,75,.12);}
+  .card:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(15,90,84,.14);}
   .pill-num{
-    width:46px;height:46px;border-radius:12px;background:var(--navy);color:#fff;
+    width:46px;height:46px;border-radius:12px;background:var(--teal);color:#fff;
     display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.2rem;margin-bottom:16px;
+    font-family:'Poppins',sans-serif;
   }
-
-  /* VSL */
-  .vsl-box{
-    max-width:820px;margin:36px auto 0;aspect-ratio:16/9;border-radius:16px;
-    background:linear-gradient(135deg,var(--navy),var(--navy-2));
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    color:#dfe8f5;border:1px solid rgba(255,255,255,.1);cursor:pointer;
-    transition:transform .2s ease;
-  }
-  .vsl-box:hover{transform:scale(1.01);}
-  .play{
-    width:78px;height:78px;border-radius:50%;background:var(--green);
-    display:flex;align-items:center;justify-content:center;margin-bottom:18px;
-    box-shadow:0 8px 24px rgba(46,139,87,.4);
-  }
-  .play::after{content:"";border-left:24px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:6px;}
-  .vsl-label{font-weight:700;font-size:1.05rem;}
 
   /* Offer stack */
   .stack{max-width:760px;margin:38px auto 0;}
@@ -149,50 +153,53 @@
     padding:20px 24px;margin-bottom:14px;
   }
   .check{
-    flex-shrink:0;width:30px;height:30px;border-radius:50%;background:var(--green);
+    flex-shrink:0;width:30px;height:30px;border-radius:50%;background:var(--teal);
     display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;margin-top:2px;
   }
   .stack-item h3{font-size:1.08rem;margin-bottom:4px;}
   .stack-item p{margin:0;color:var(--muted);font-size:.97rem;}
 
-  /* Testimonials */
-  .test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:38px;}
-  .test{
-    background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px;
+  /* Proof block */
+  .books{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:38px;max-width:760px;margin-left:auto;margin-right:auto;}
+  .book{
+    background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;text-align:center;
+    transition:transform .2s ease;
   }
-  .test-ph{
-    border:2px dashed var(--green);border-radius:10px;padding:14px;text-align:center;
-    color:var(--green-dark);font-weight:700;font-size:.85rem;margin-bottom:16px;background:rgba(46,139,87,.06);
+  .book:hover{transform:translateY(-4px);}
+  .book img{margin:0 auto 12px;max-height:170px;width:auto;}
+  .book span{font-weight:700;font-size:.85rem;color:var(--teal-dark);}
+  .proof-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin-top:42px;}
+  .stat{
+    background:var(--teal-dark);color:#fff;border-radius:14px;padding:22px 28px;text-align:center;min-width:150px;
   }
-  .test-meta{display:flex;align-items:center;gap:12px;margin-top:8px;}
-  .avatar{
-    width:46px;height:46px;border-radius:50%;
-    background:linear-gradient(135deg,var(--navy),var(--green));flex-shrink:0;
-  }
-  .test-meta strong{color:var(--navy);font-size:.95rem;}
-  .test-meta span{color:var(--muted);font-size:.85rem;}
+  .stat b{display:block;font-family:'Poppins',sans-serif;font-size:1.7rem;color:#fff;line-height:1.1;}
+  .stat span{font-size:.85rem;color:#bfe0db;font-weight:600;}
 
   /* About */
   .about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center;}
   .headshot{
-    border-radius:16px;aspect-ratio:1/1;
-    background:
-      linear-gradient(135deg,rgba(19,41,75,.85),rgba(46,139,87,.5)),
-      repeating-linear-gradient(0deg,#e9eef6 0 18px,#dde5f0 18px 36px);
-    display:flex;align-items:flex-end;padding:16px;
-    color:#fff;font-weight:600;font-size:.85rem;border:1px solid var(--line);
+    border-radius:16px;overflow:hidden;border:1px solid var(--line);
+    box-shadow:0 14px 34px rgba(15,90,84,.16);background:var(--bg-alt);
   }
+  .headshot img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5;}
 
   /* Apply CTA */
   .apply{
-    background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%);
+    position:relative;overflow:hidden;
+    background:linear-gradient(150deg,var(--teal) 0%,var(--teal-dark) 70%,var(--teal-deep) 100%);
     color:#fff;text-align:center;
   }
+  .apply::after{
+    content:"";position:absolute;left:-60px;top:-60px;width:260px;height:260px;
+    background:linear-gradient(135deg,var(--orange),var(--orange-dark));
+    clip-path:polygon(0 35%,35% 0,70% 35%,35% 70%);opacity:.22;
+  }
+  .apply .wrap{position:relative;z-index:2;}
   .apply h2{color:#fff;}
-  .apply p{color:#cdd8ea;max-width:54ch;margin:18px auto 28px;font-size:1.1rem;}
+  .apply p{color:#e6f2f0;max-width:54ch;margin:18px auto 28px;font-size:1.1rem;}
   .apply-tag{
-    display:inline-block;background:rgba(46,139,87,.2);border:1px solid var(--green);
-    color:#9fe3bf;font-weight:700;font-size:.85rem;padding:7px 16px;border-radius:30px;margin-bottom:20px;
+    display:inline-block;background:rgba(232,116,59,.2);border:1px solid var(--orange);
+    color:#ffd0b5;font-weight:700;font-size:.85rem;padding:7px 16px;border-radius:30px;margin-bottom:20px;
     letter-spacing:.05em;text-transform:uppercase;
   }
 
@@ -203,10 +210,10 @@
   }
   .q-head{
     width:100%;text-align:left;background:none;border:none;cursor:pointer;
-    padding:20px 24px;font-weight:700;font-size:1.05rem;color:var(--navy);
-    display:flex;justify-content:space-between;align-items:center;gap:16px;
+    padding:20px 24px;font-weight:700;font-size:1.05rem;color:var(--teal-dark);
+    display:flex;justify-content:space-between;align-items:center;gap:16px;font-family:'Poppins',sans-serif;
   }
-  .q-icon{flex-shrink:0;font-size:1.4rem;color:var(--green);transition:transform .25s ease;font-weight:800;}
+  .q-icon{flex-shrink:0;font-size:1.4rem;color:var(--orange);transition:transform .25s ease;font-weight:800;}
   .q.open .q-icon{transform:rotate(45deg);}
   .q-body{max-height:0;overflow:hidden;transition:max-height .3s ease;color:var(--muted);}
   .q-body p{padding:0 24px 20px;margin:0;}
@@ -216,12 +223,12 @@
   .final h2{max-width:20ch;margin:0 auto 16px;}
 
   /* Footer */
-  footer{background:var(--navy);color:#cdd8ea;padding:40px 0;}
+  footer{background:var(--teal-deep);color:#bfe0db;padding:40px 0;}
   .foot-inner{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;}
   .foot-nav{display:flex;gap:24px;flex-wrap:wrap;}
-  .foot-nav a{color:#cdd8ea;font-size:.92rem;transition:color .2s ease;}
+  .foot-nav a{color:#bfe0db;font-size:.92rem;transition:color .2s ease;}
   .foot-nav a:hover{color:#fff;}
-  .copy{font-size:.85rem;color:#8aa0c2;margin-top:8px;width:100%;}
+  .copy{font-size:.85rem;color:#8fbab4;margin-top:8px;width:100%;}
 
   /* Reveal */
   .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease, transform .6s ease;}
@@ -229,7 +236,7 @@
 
   .eyebrow{
     text-transform:uppercase;letter-spacing:.12em;font-weight:800;font-size:.82rem;
-    color:var(--green);margin-bottom:12px;
+    color:var(--orange);margin-bottom:12px;font-family:'Poppins',sans-serif;
   }
   .center{text-align:center;}
   .mt{margin-top:30px;}
@@ -237,13 +244,15 @@
   @media(max-width:860px){
     h1{font-size:2rem;}
     h2{font-size:1.55rem;}
-    .hero-grid{grid-template-columns:1fr;gap:32px;}
-    .hero-photo{max-width:340px;}
+    .hero{padding:72px 0 64px;}
+    .hero-bg{background-position:center;}
+    .hero-chevron{width:220px;height:220px;}
     .pillars{grid-template-columns:1fr;}
-    .test-grid{grid-template-columns:1fr;}
     .pain-grid{grid-template-columns:1fr;}
     .about-grid{grid-template-columns:1fr;gap:28px;}
-    .headshot{max-width:320px;}
+    .headshot{max-width:340px;margin:0 auto;}
+    .yt-2up{grid-template-columns:1fr;}
+    .books{grid-template-columns:repeat(2,1fr);}
     section{padding:56px 0;}
   }
 </style>
@@ -260,29 +269,45 @@
 
 <!-- HERO -->
 <header class="hero">
-  <div class="wrap hero-grid">
-    <div>
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-chevron"></div>
+  <div class="wrap">
+    <div class="hero-copy">
       <h1>You're doing multiple six figures cutting grass. So why can't you pay yourself?</h1>
       <p class="hero-sub">Build a landscaping business that runs without you in the truck and pays you like the owner. Not just another hand on the crew.</p>
       <a href="#apply" class="btn">Apply to Join the Mastermind</a>
-      <p class="trust-line">From the host of the Green Industry Podcast - 3.5M+ downloads, 200K+ owners.</p>
+      <p class="trust-line">Host of the Green Industry Podcast: 3.5M+ downloads, 200K+ subscribers, 127K on Instagram.</p>
     </div>
-    <div class="hero-photo">[Photo: Paul on site / crew at work]</div>
   </div>
 </header>
 
 <!-- CREDIBILITY BAR -->
 <div class="cred">
   <div class="wrap cred-grid">
-    <span class="badge">Green Industry Podcast - 3.5M+ downloads</span>
+    <span class="badge hot">Green Industry Podcast: 3.5M+ downloads</span>
     <span class="badge">200K+ subscribers</span>
+    <span class="badge">127K on Instagram</span>
     <span class="badge">4 books, 3 bestsellers</span>
     <span class="badge">Building since 2011</span>
   </div>
 </div>
 
-<!-- PROBLEM -->
+<!-- MAIN VIDEO -->
 <section>
+  <div class="wrap">
+    <p class="eyebrow reveal center">Watch this first</p>
+    <h2 class="reveal center">Straight talk from the Green Industry Podcast</h2>
+    <div class="video-shell reveal">
+      <div class="video-frame">
+        <iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/-TpVA4kNhiQ" title="Green Industry Podcast with Paul Jamison" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="alt">
   <div class="wrap">
     <p class="eyebrow reveal">Let's be honest</p>
     <h2 class="reveal">The schedule is packed. The bank account isn't.</h2>
@@ -299,7 +324,7 @@
 </section>
 
 <!-- SOLUTION -->
-<section class="alt">
+<section>
   <div class="wrap">
     <p class="eyebrow reveal center">The fix</p>
     <h2 class="reveal center">The Profit Accelerator System</h2>
@@ -320,17 +345,6 @@
         <h3>Own the Market</h3>
         <p>Marketing and reputation systems that keep your schedule full at premium prices. Be the name owners and homeowners know.</p>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- VSL -->
-<section>
-  <div class="wrap">
-    <h2 class="reveal center">Watch this first</h2>
-    <div class="vsl-box reveal">
-      <div class="play"></div>
-      <div class="vsl-label">[VSL: The 3 systems that get you out of the truck]</div>
     </div>
   </div>
 </section>
@@ -374,49 +388,67 @@
   </div>
 </section>
 
-<!-- SOCIAL PROOF -->
+<!-- PROOF BLOCK -->
 <section>
   <div class="wrap">
-    <p class="eyebrow reveal center">Owners in the trenches</p>
-    <h2 class="reveal center">Real results from real operators</h2>
-    <div class="test-grid">
-      <div class="test reveal">
-        <div class="test-ph">[Client result - add at launch]</div>
-        <p>[One-line result to add: what changed in their business after the work.]</p>
-        <div class="test-meta">
-          <div class="avatar"></div>
-          <div><strong>[Owner name]</strong><br><span>[Business], [City] - [result to add]</span></div>
-        </div>
+    <p class="eyebrow reveal center">The track record</p>
+    <h2 class="reveal center">Built in the field, proven in print</h2>
+    <p class="lead reveal center" style="margin:14px auto 0;">4 books written. 3 of them bestsellers. The systems inside this room are the ones Paul has been teaching owners for years.</p>
+    <div class="books">
+      <div class="book reveal">
+        <img loading="lazy" src="https://kajabi-storefronts-production.kajabi-cdn.com/kajabi-storefronts-production/file-uploads/themes/2156858031/settings_images/5b4d0ab-60e0-0116-8e2d-16324fe1cd_Cut_Book_Mockup.png" alt="Cut by Paul Jamison">
+        <span>Cut</span>
       </div>
-      <div class="test reveal">
-        <div class="test-ph">[Client result - add at launch]</div>
-        <p>[One-line result to add: what changed in their business after the work.]</p>
-        <div class="test-meta">
-          <div class="avatar"></div>
-          <div><strong>[Owner name]</strong><br><span>[Business], [City] - [result to add]</span></div>
-        </div>
+      <div class="book reveal">
+        <img loading="lazy" src="https://kajabi-storefronts-production.kajabi-cdn.com/kajabi-storefronts-production/file-uploads/themes/2156858031/settings_images/cef677b-8803-1cdc-3b26-c62de28c2bb_Best_Book_Mockup.png" alt="Best book by Paul Jamison">
+        <span>Best</span>
       </div>
-      <div class="test reveal">
-        <div class="test-ph">[Client result - add at launch]</div>
-        <p>[One-line result to add: what changed in their business after the work.]</p>
-        <div class="test-meta">
-          <div class="avatar"></div>
-          <div><strong>[Owner name]</strong><br><span>[Business], [City] - [result to add]</span></div>
-        </div>
+      <div class="book reveal">
+        <img loading="lazy" src="https://kajabi-storefronts-production.kajabi-cdn.com/kajabi-storefronts-production/file-uploads/themes/2156858031/settings_images/454cda2-b517-488f-15ba-1cd2780fe5cc_Winning_Book_Mockup.png" alt="Winning book by Paul Jamison">
+        <span>Winning</span>
+      </div>
+      <div class="book reveal">
+        <img loading="lazy" src="https://kajabi-storefronts-production.kajabi-cdn.com/kajabi-storefronts-production/file-uploads/themes/2156858031/settings_images/7e4af0f-50dc-f6fd-416a-c215f1f8af85_Double_Book_Mockup.png" alt="Double book by Paul Jamison">
+        <span>Double</span>
+      </div>
+    </div>
+    <div class="proof-stats">
+      <div class="stat reveal"><b>3.5M+</b><span>Podcast downloads</span></div>
+      <div class="stat reveal"><b>200K+</b><span>Subscribers</span></div>
+      <div class="stat reveal"><b>127K</b><span>On Instagram</span></div>
+      <div class="stat reveal"><b>2011</b><span>Building since one truck</span></div>
+    </div>
+    <p class="lead reveal center" style="margin:34px auto 0;">Owners meet face to face every year at Profit Accelerator LIVE. This mastermind is where that room keeps building all year long.</p>
+  </div>
+</section>
+
+<!-- WATCH PAUL 2-UP -->
+<section class="alt">
+  <div class="wrap">
+    <p class="eyebrow reveal center">Watch Paul</p>
+    <h2 class="reveal center">More from the Green Industry Podcast</h2>
+    <div class="yt-2up reveal">
+      <div class="video-frame">
+        <iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/-UBheYkEf4g" title="Green Industry Podcast episode" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="video-frame">
+        <iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/06y6Q-b6A7Q" title="Green Industry Podcast episode" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ABOUT -->
-<section class="alt">
+<section>
   <div class="wrap about-grid">
-    <div class="headshot reveal">[Photo: Paul Jamison headshot]</div>
+    <div class="headshot reveal">
+      <img loading="lazy" src="https://kajabi-storefronts-production.kajabi-cdn.com/kajabi-storefronts-production/file-uploads/themes/2156858031/settings_images/bb44a0d-34b3-f8f3-a75f-260288b61e_Paul.png" alt="Paul Jamison">
+    </div>
     <div>
       <p class="eyebrow reveal">Who's Paul</p>
       <h2 class="reveal">I've been where you are.</h2>
       <p class="reveal">I started with one truck back in 2011. I cut the grass, did the books at night, and chased money I'd already earned. I learned the hard way how to price right, build a crew, and finally get out of the truck.</p>
-      <p class="reveal">Today I host the largest podcast in the green industry, with over 3.5 million downloads and 200K+ owners listening in. I've written 4 books, 3 of them bestsellers, and I run Profit Accelerator LIVE every year.</p>
+      <p class="reveal">Today I host the biggest podcast in the green industry, with over 3.5 million downloads and 200K+ subscribers tuning in, plus 127K on Instagram. I've written 4 books, 3 of them bestsellers, and I run Profit Accelerator LIVE every year.</p>
       <p class="reveal">I built this mastermind because books and courses teach you what to do. This is where we actually do it together, with a room full of owners who have your back.</p>
     </div>
   </div>
@@ -452,7 +484,7 @@
       </div>
       <div class="q">
         <button class="q-head">What size business is this for?<span class="q-icon">+</span></button>
-        <div class="q-body"><p>Established owners, roughly $250K to $1M in revenue, who are stuck running everything as the owner-operator. If you're past the startup phase but trapped in the truck, this is built for you.</p></div>
+        <div class="q-body"><p>Established owners who are stuck running everything as the owner-operator. If you're past the startup phase but trapped in the truck, this is built for you.</p></div>
       </div>
       <div class="q">
         <button class="q-head">What if I'm not in the US?<span class="q-icon">+</span></button>
